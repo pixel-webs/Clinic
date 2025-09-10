@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلینیک زیبایی شهرک غرب</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+        }
+        body {
+            font-family: 'Vazir', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('http://static.photos/wellness/1200x630/42');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(167, 139, 250, 0.1);
+            z-index: 0;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(167, 139, 250, 0.1);
+            z-index: 0;
+        }
+        .service-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #a78bfa;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #a78bfa;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .booking-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .booking-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        .booking-btn:hover::before {
+            left: 100%;
+        }
+        .booking-btn:hover {
+            background-color: #7c3aed;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800" x-data="{ mobileMenuOpen: false }">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-600"></div>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-purple-100 p-2 rounded-full">
+                    <i data-feather="heart" class="text-purple-600"></i>
+                </div>
+                <a href="#" class="text-xl font-bold text-purple-600 hover:text-purple-700 transition-colors">کلینیک شهرک غرب</a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link font-medium hover:text-purple-600 transition-colors">صفحه اصلی</a>
+                <a href="#services" class="nav-link font-medium hover:text-purple-600 transition-colors">خدمات</a>
+                <a href="#about" class="nav-link font-medium hover:text-purple-600 transition-colors">درباره ما</a>
+                <a href="#doctors" class="nav-link font-medium hover:text-purple-600 transition-colors">پزشکان</a>
+                <a href="#contact" class="nav-link font-medium hover:text-purple-600 transition-colors">تماس با ما</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="tel:+982188665544" class="flex items-center text-purple-600 hover:text-purple-800 transition-colors">
+                    <div class="bg-purple-50 p-2 rounded-full mr-2">
+                        <i data-feather="phone" class="ml-1 w-4 h-4"></i>
+                    </div>
+                    <span>021-88665544</span>
+                </a>
+                <button class="md:hidden bg-purple-50 p-2 rounded-full focus:outline-none" id="mobile-menu-button" onclick="toggleMobileMenu()">
+                    <i data-feather="menu" class="text-purple-600"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-white w-full px-4 py-2 shadow-inner" id="mobile-menu">
+            <a href="#" class="block py-3 border-b hover:text-purple-600 transition-colors">صفحه اصلی</a>
+            <a href="#services" class="block py-3 border-b hover:text-purple-600 transition-colors">خدمات</a>
+            <a href="#about" class="block py-3 border-b hover:text-purple-600 transition-colors">درباره ما</a>
+            <a href="#doctors" class="block py-3 border-b hover:text-purple-600 transition-colors">پزشکان</a>
+            <a href="#contact" class="block py-3 hover:text-purple-600 transition-colors">تماس با ما</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-20 relative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center relative z-10">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+                <span class="bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-medium inline-block mb-4">کلینیک زیبایی برتر</span>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">زیبایی طبیعی <span class="text-purple-600">با تخصص ما</span></h1>
+                <p class="text-lg mb-8 leading-relaxed text-gray-700">در کلینیک زیبایی شهرک غرب، با استفاده از جدیدترین تکنولوژی‌ها و بهره‌گیری از متخصصان مجرب، زیبایی طبیعی و سلامت پوست شما را تضمین می‌کنیم.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#booking" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg booking-btn text-center font-medium flex items-center justify-center">
+                        <i data-feather="calendar" class="ml-2 w-5 h-5"></i>
+                        رزرو نوبت آنلاین
+                    </a>
+                    <a href="#services" class="border border-purple-600 text-purple-600 hover:bg-purple-50 px-6 py-3 rounded-lg text-center font-medium transition-colors flex items-center justify-center">
+                        <i data-feather="list" class="ml-2 w-5 h-5"></i>
+                        خدمات ما
+                    </a>
+                </div>
+                <div class="mt-8 flex items-center">
+                    <div class="flex -space-x-4 rtl:space-x-reverse">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="http://static.photos/people/60x60/1" alt="">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="http://static.photos/people/60x60/2" alt="">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="http://static.photos/people/60x60/3" alt="">
+                    </div>
+                    <span class="mr-4 text-sm text-gray-600">بیش از <span class="font-bold text-purple-600">۱۰۰۰+</span> مشتری راضی</span>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="absolute -top-4 -right-4 w-24 h-24 bg-purple-100 rounded-full z-0"></div>
+                <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-purple-50 rounded-full z-0"></div>
+                <img src="http://static.photos/wellness/640x360/10" alt="کلینیک زیبایی" class="rounded-2xl shadow-2xl relative z-10 border-4 border-white">
+                <div class="absolute -bottom-6 right-10 bg-white rounded-lg shadow-lg p-3 z-20 flex items-center">
+                    <div class="bg-purple-100 p-2 rounded-full mr-3">
+                        <i data-feather="award" class="text-purple-600 w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-800">تجربه ۱۰ ساله</p>
+                        <p class="text-xs text-gray-500">در خدمات زیبایی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-medium inline-block mb-4">خدمات ما</span>
+                <h2 class="text-3xl font-bold mb-4">خدمات تخصصی ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">با استفاده از پیشرفته‌ترین تجهیزات و روش‌های روز دنیا، زیبایی و سلامت شما را تضمین می‌کنیم.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="activity" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">تزریق بوتاکس</h3>
+                    <p class="text-gray-600 mb-4">رفع چین و چروک صورت با روشی کاملاً طبیعی و بدون عوارض جانبی</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="droplet" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">تزریق فیلر</h3>
+                    <p class="text-gray-600 mb-4">حجم‌دهی و جوانسازی صورت با مواد کاملاً طبیعی و سازگار با بدن</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="zap" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">لیزر موهای زائد</h3>
+                    <p class="text-gray-600 mb-4">از بین بردن دائمی موهای زائد با جدیدترین دستگاه‌های لیزر</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="scissors" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">جراحی پلاستیک</h3>
+                    <p class="text-gray-600 mb-4">انجام کلیه جراحی‌های زیبایی توسط متخصصین با تجربه</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="shield" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">پاکسازی پوست</h3>
+                    <p class="text-gray-600 mb-4">پاکسازی عمقی پوست و درمان جوش و آکنه با روش‌های نوین</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white rounded-xl p-6 service-card transition-all duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i data-feather="star" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">میکرونیدلینگ</h3>
+                    <p class="text-gray-600 mb-4">جوانسازی و درمان اسکار و لک صورت با روش میکرونیدلینگ</p>
+                    <a href="#" class="text-purple-600 font-medium flex items-center group">
+                        <span class="group-hover:mr-2 transition-all">اطلاعات بیشتر</span>
+                        <i data-feather="arrow-left" class="mr-1 w-4 h-4 group-hover:mr-0 transition-all"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-medium inline-block mb-4">درباره ما</span>
+                <h2 class="text-3xl font-bold mb-4">داستان کلینیک ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">با بیش از یک دهه تجربه در ارائه خدمات زیبایی با کیفیت</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 relative" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-purple-100 rounded-full z-0 hidden md:block"></div>
+                    <img src="http://static.photos/wellness/640x360/20" alt="درباره کلینیک" class="rounded-2xl shadow-xl relative z-10">
+                    <div class="absolute -bottom-6 left-10 bg-white rounded-lg shadow-lg p-3 z-20 hidden md:flex items-center">
+                        <div class="bg-purple-100 p-2 rounded-full mr-3">
+                            <i data-feather="users" class="text-purple-600 w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">+۵۰۰۰</p>
+                            <p class="text-xs text-gray-500">مشتری راضی</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pr-10" data-aos="fade-left" data-aos-duration="1000">
+                    <h2 class="text-3xl font-bold mb-6">کلینیک زیبایی شهرک غرب</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">کلینیک زیبایی شهرک غرب با بیش از ۱۰ سال سابقه درخشان در زمینه خدمات زیبایی و پوست، مفتخر است که با بهره‌گیری از کادری مجرب و متخصص، جدیدترین و پیشرفته‌ترین روش‌های درمانی و زیبایی را به مراجعین محترم ارائه می‌دهد.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-2 rounded-full mr-4">
+                                <i data-feather="check" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-700">استفاده از تجهیزات پیشرفته و روز دنیا</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-2 rounded-full mr-4">
+                                <i data-feather="check" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-700">پزشکان متخصص و با تجربه در زمینه زیبایی</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-2 rounded-full mr-4">
+                                <i data-feather="check" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-700">محیطی آرام و بهداشتی مطابق با استانداردهای جهانی</p>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-2 rounded-full mr-4">
+                                <i data-feather="check" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <p class="text-gray-700">پشتیبانی و مشاوره تخصصی قبل و بعد از انجام خدمات</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">پزشکان متخصص ما</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">تیم پزشکی کلینیک زیبایی شهرک غرب متشکل از برجسته‌ترین متخصصان زیبایی و پوست کشور</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Doctor 1 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/people/640x360/1" alt="دکتر مریم محمدی" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">دکتر مریم محمدی</h3>
+                        <p class="text-purple-600 mb-3">متخصص پوست و زیبایی</p>
+                        <p class="text-gray-600 mb-4">فارغ‌التحصیل دانشگاه علوم پزشکی تهران با ۱۲ سال سابقه تخصصی در زمینه زیبایی و لیزر</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 2 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/people/640x360/2" alt="دکتر علی رضایی" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">دکتر علی رضایی</h3>
+                        <p class="text-purple-600 mb-3">جراح پلاستیک</p>
+                        <p class="text-gray-600 mb-4">فارغ‌التحصیل دانشگاه علوم پزشکی شهید بهشتی با ۱۵ سال سابقه در جراحی‌های زیبایی صورت و بدن</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 3 -->
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <img src="http://static.photos/people/640x360/3" alt="دکتر سارا حسینی" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">دکتر سارا حسینی</h3>
+                        <p class="text-purple-600 mb-3">متخصص تزریق‌های زیبایی</p>
+                        <p class="text-gray-600 mb-4">فارغ‌التحصیل دانشگاه علوم پزشکی ایران با ۱۰ سال سابقه تخصصی در تزریق بوتاکس و فیلر</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-500 hover:text-purple-600">
+                                <i data-feather="linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">نظرات مراجعین</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">تجربیات واقعی مراجعین محترم کلینیک زیبایی شهرک غرب</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <img src="http://static.photos/people/200x200/4" alt="نازنین احمدی" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">نازنین احمدی</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"تجربه بسیار خوبی از تزریق بوتاکس در این کلینیک داشتم. دکتر محمدی بسیار با حوصله و دقیق بودند و نتیجه کار عالی شد."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <img src="http://static.photos/people/200x200/5" alt="محمد جوادی" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">محمد جوادی</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"جراحی بینی من توسط دکتر رضایی انجام شد و نتیجه فوق‌العاده بود. محیط کلینیک بسیار تمیز و پرسنل خوش برخورد بودند."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <img src="http://static.photos/people/200x200/6" alt="سارا موسوی" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">سارا موسوی</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"لیزر موهای زائد من در این کلینیک انجام شد. دستگاه‌ها جدید و پیشرفته بودند و درد بسیار کمی داشتم. حتما توصیه می‌کنم."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-16 bg-purple-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold mb-4">رزرو نوبت آنلاین</h2>
+                    <p class="opacity-90">برای رزرو نوبت می‌توانید فرم زیر را پر کنید یا با شماره ۰۲۱-۸۸۶۶۵۵۴۴ تماس بگیرید.</p>
+                </div>
+                <form class="bg-white rounded-xl shadow-xl p-6 md:p-8 text-gray-800" data-aos="fade-up" data-aos-delay="100">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">نام و نام خانوادگی</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block mb-2 font-medium">شماره تماس</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="service" class="block mb-2 font-medium">خدمات مورد نظر</label>
+                            <select id="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                                <option value="">-- انتخاب کنید --</option>
+                                <option value="بوتاکس">تزریق بوتاکس</option>
+                                <option value="فیلر">تزریق فیلر</option>
+                                <option value="لیزر">لیزر موهای زائد</option>
+                                <option value="جراحی">جراحی پلاستیک</option>
+                                <option value="پاکسازی">پاکسازی پوست</option>
+                                <option value="میکرونیدلینگ">میکرونیدلینگ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="doctor" class="block mb-2 font-medium">پزشک مورد نظر</label>
+                            <select id="doctor" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                                <option value="">-- انتخاب کنید --</option>
+                                <option value="دکتر محمدی">دکتر مریم محمدی</option>
+                                <option value="دکتر رضایی">دکتر علی رضایی</option>
+                                <option value="دکتر حسینی">دکتر سارا حسینی</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="date" class="block mb-2 font-medium">تاریخ مراجعه</label>
+                            <input type="date" id="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="time" class="block mb-2 font-medium">زمان مراجعه</label>
+                            <select id="time" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                                <option value="">-- انتخاب کنید --</option>
+                                <option value="9-11">۹ صبح تا ۱۱ صبح</option>
+                                <option value="11-13">۱۱ صبح تا ۱ بعدازظهر</option>
+                                <option value="13-15">۱ بعدازظهر تا ۳ بعدازظهر</option>
+                                <option value="15-17">۳ بعدازظهر تا ۵ بعدازظهر</option>
+                                <option value="17-19">۵ بعدازظهر تا ۷ بعدازظهر</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <label for="message" class="block mb-2 font-medium">توضیحات (اختیاری)</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent"></textarea>
+                    </div>
+                    <div class="mt-8">
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white px-6 py-4 rounded-lg font-medium">ثبت درخواست نوبت</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h2 class="text-3xl font-bold mb-6">تماس با ما</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">برای دریافت مشاوره رایگان و پاسخ به سوالات شما، کارشناسان ما در کلینیک زیبایی شهرک غرب آماده خدمت‌رسانی هستند.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i data-feather="map-pin" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">آدرس</h4>
+                                <p class="text-gray-600">تهران، شهرک غرب، بلوار فرحزادی، خیابان ایوانک، پلاک ۴۵</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i data-feather="phone" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">تلفن تماس</h4>
+                                <p class="text-gray-600">۰۲۱-۸۸۶۶۵۵۴۴</p>
+                                <p class="text-gray-600">۰۹۱۲-۳۴۵۶۷۸۹</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i data-feather="mail" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">ایمیل</h4>
+                                <p class="text-gray-600">info@shahrakgharbclinic.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                <i data-feather="clock" class="text-purple-600 w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">ساعات کاری</h4>
+                                <p class="text-gray-600">شنبه تا چهارشنبه: ۹ صبح تا ۷ بعدازظهر</p>
+                                <p class="text-gray-600">پنجشنبه: ۹ صبح تا ۲ بعدازظهر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-10" data-aos="fade-left">
+                    <div class="bg-gray-50 rounded-xl p-6 h-full">
+                        <h3 class="text-xl font-bold mb-6">نقشه موقعیت کلینیک</h3>
+                        <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-lg overflow-hidden">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.9876543210987!2d51.3456789012345!3d35.7654321098765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDA3JzI0LjQiTiA1McKwMDcnMjQuNCJF!5e0!3m2!1sen!2sir!4v1234567890123!5m2!1sen!2sir" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-lg"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-feather="heart" class="text-purple-400"></i>
+                        <span class="text-xl font-bold">کلینیک شهرک غرب</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">ارائه بهترین خدمات زیبایی و پوست با استفاده از پیشرفته‌ترین تجهیزات و روش‌های روز دنیا</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400">
+                            <i data-feather="telegram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400">
+                            <i data-feather="linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">لینک‌های سریع</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">صفحه اصلی</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-purple-400">خدمات</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-purple-400">درباره ما</a></li>
+                        <li><a href="#doctors" class="text-gray-400 hover:text-purple-400">پزشکان</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-purple-400">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">خدمات ما</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">تزریق بوتاکس</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">تزریق فیلر</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">لیزر موهای زائد</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">جراحی پلاستیک</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-purple-400">پاکسازی پوست</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">خبرنامه</h4>
+                    <p class="text-gray-400 mb-4">برای دریافت جدیدترین تخفیف‌ها و خدمات ویژه، ایمیل خود را ثبت کنید</p>
+                    <form class="flex">
+                        <input type="email" placeholder="آدرس ایمیل" class="px-4 py-2 rounded-r-lg bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 w-full">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-l-lg">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© ۱۴۰۲ کلیه حقوق برای کلینیک زیبایی تجریش محفوظ است.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-purple-400">قوانین و مقررات</a>
+                    <a href="#" class="text-gray-400 hover:text-purple-400">حریم خصوصی</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Feather icons
+        feather.replace();
+    </script>
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-purple-600 text-white rounded-full p-3 shadow-lg opacity-0 transition-opacity duration-300 hover:bg-purple-700 focus:outline-none">
+        <i data-feather="arrow-up" class="w-6 h-6"></i>
+    </button>
+
+    <script>
+        // Initialize AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+            
+            // Initialize Feather Icons
+            feather.replace();
+            
+            // Preloader
+            setTimeout(function() {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('preloader').style.display = 'none';
+                }, 500);
+            }, 800);
+            
+            // Mobile Menu Toggle
+            window.toggleMobileMenu = function() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.classList.add('block');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('block');
+                }
+            };
+            
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2');
+                    navbar.classList.remove('py-3');
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.add('py-3');
+                    navbar.classList.remove('py-2');
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+            
+            // Back to Top Button
+            const backToTopButton = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('opacity-100');
+                    backToTopButton.classList.remove('opacity-0');
+                } else {
+                    backToTopButton.classList.add('opacity-0');
+                    backToTopButton.classList.remove('opacity-100');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
